@@ -1,0 +1,103 @@
+% Raymond's Tree-Based Mutual Exclusion Simulator
+% Research paper template (compile with pdflatex)
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{parskip}
+\usepackage{xcolor}
+\geometry{margin=1in}
+
+\title{Visualizing Raymond's Tree-Based Mutual Exclusion Algorithm: A Modern Interactive Simulator}
+\author{Author Name}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper presents an interactive web-based simulator for Raymond's tree-based mutual exclusion algorithm. The simulator visualizes the tree topology, message propagation, token transfers, and critical-section access to aid understanding and teaching. Implementation uses React, Vite, React Flow, Tailwind CSS and Framer Motion for smooth animations. The simulator reveals algorithm dynamics and helps explore timing and queueing behavior in distributed systems.
+\end{abstract}
+
+\section{Introduction}
+Mutual exclusion is a fundamental problem in distributed systems: processes must coordinate to ensure exclusive access to shared resources without centralization. Raymond's algorithm provides an efficient, tree-based token-passing solution where only the node owning the token may enter the critical section. Requests are forwarded toward the token holder along tree edges, and the token is transferred to satisfy requests.
+
+This paper documents the design and implementation of an interactive simulator that demonstrates Raymond's algorithm, making the protocol accessible to students and practitioners.
+
+\section{Background: Raymond's Algorithm}
+Raymond's algorithm arranges processes as nodes in a logical tree. A single token circulates; the holder of the token may enter the critical section. When a node wants to enter the critical section and does not hold the token, it enqueues its request locally and forwards a request message toward the token owner along parent pointers. Each node maintains a local queue and a pointer to the node believed to hold the token.
+
+Key properties:
+\begin{itemize}
+  \item Safety: at most one node may hold the token and therefore be in the critical section.
+  \item Fairness: requests are enqueued and served in order along paths toward the token, giving eventual access.
+  \item Message complexity: requests traverse the tree toward the token; in balanced trees, path lengths are logarithmic in the number of nodes.
+\end{itemize}
+
+\section{Simulator Design}
+\subsection{Goals}
+The simulator aims to:
+\begin{enumerate}
+  \item Provide a clear, always-centered visualization of a fixed tree topology used to demonstrate the algorithm.
+  \item Highlight requests and token transfers with animated particles and glowing edges.
+  \item Show node states and local queues for debugging and learning.
+  \item Allow interactive actions: clicking nodes to issue requests, speed controls, start/pause/reset, and generation of random requests.
+\end{enumerate}
+
+\subsection{Topology}
+We use a fixed 5-node tree for clarity (root Node 1):
+\begin{verbatim}
+        Node 1
+       /      \\
+    Node 2    Node 3
+    /    \\
+ Node 4  Node 5
+\end{verbatim}
+
+This small topology demonstrates multi-hop request forwarding and token transfers while remaining easy to inspect.
+
+\subsection{Visual Encoding}
+Node states use distinct, accessible colors: idle (blue), requesting (yellow, pulsing), token-holder (purple glow), and in critical section (green). Requests and token transfers are animated particles traveling along edges; edges glow while carrying messages. Tooltips, a legend, and logs supplement the visualization.
+
+\section{Implementation}
+The simulator is implemented as a single-page web application using modern frontend libraries:
+\begin{itemize}
+  \item React + Vite for fast development and component composition.
+  \item React Flow to render the fixed tree, edges and allow pan/zoom, background grid, and controls.
+  \item Tailwind CSS for styling and glassmorphism cards.
+  \item Framer Motion for smooth, physics-like animations of nodes and particles.
+\end{itemize}
+
+The algorithm logic is implemented in \texttt{src/algorithm/raymondAlgorithm.js}. The code maintains node state (local queues, token possession, in-CS flag), a message list for in-flight request messages, and a moving-token object for token transfer animation. The simulation tick advances messages and token along discrete path segments and triggers UI updates via a snapshot callback.
+
+\section{Evaluation and Examples}
+We demonstrate typical interactions in the simulator. Example scenario:
+\begin{enumerate}
+  \item Node 4 requests CS. A blue request particle travels Node 4 → Node 2 → Node 1, with edges glowing.
+  \item Node 1, holding the token, forwards the token Node 1 → Node 2 → Node 4; purple token particle travels and the destination enters CS.
+\end{enumerate}
+
+Screenshots and short GIFs can be produced from the running simulator; for publication, capture sequences that highlight request propagation and token handoff.
+
+\section{Conclusion}
+The interactive simulator provides an educational, visual environment for exploring Raymond's tree-based mutual exclusion algorithm. It bridges the gap between theoretical protocol descriptions and dynamic execution, helping learners understand message paths, queueing, and token movement.
+
+\section*{Availability}
+The simulator source is available in the project repository. Build and run instructions:
+\begin{verbatim}
+npm install
+npm run dev
+\end{verbatim}
+
+\section*{Acknowledgements}
+The author thanks open-source libraries (React, React Flow, Framer Motion) that made rapid prototyping and interactive visualization feasible.
+
+\begin{thebibliography}{9}
+\bibitem{raymond88} Raymond, K. (1989). A tree-based algorithm for distributed mutual exclusion. ACM Transactions on Computer Systems.
+\bibitem{tanenbaum} A. S. Tanenbaum and M. van Steen, Distributed Systems: Principles and Paradigms.
+\end{thebibliography}
+\end{document}

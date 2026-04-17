@@ -1,0 +1,65 @@
+# General
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Icon?
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp.*
+.turbo/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+venv/
+.venv/
+env/
+ENV/
+pip-log.txt
+.pytest_cache/
+
+# Java/Build
+target/
+build/
+dist/
+out/
+bin/
+obj/
+*.class
+*.jar
+*.war
+
+# IDEs and editors
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.iml
+
+# Logs and runtime files
+logs/
+*.log
+*.pid
+.cache/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Coverage
+coverage/
+.coverage
+
+# Misc
+*.swp
+*~
+Thumbs.db

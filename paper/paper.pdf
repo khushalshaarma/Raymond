@@ -1,0 +1,51 @@
+%PDF-1.1
+%ту╧╙
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 2318 >>
+stream
+BT /F1 12 Tf 50 740 Td
+(Visualizing Raymond's Tree-Based Mutual Exclusion Algorithm: A Modern Interactive Simulator) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(This paper presents an interactive web-based simulator for Raymond's tree-based mutual exclusion algorithm. The simulator visualizes the tree topology, message propagation, token transfers, and critical-section access to aid understanding and teaching. Implementation uses React, Vite, React Flow, Tailwind CSS and Framer Motion for smooth animations.) Tj
+0 -16 Td
+(Mutual exclusion is a fundamental problem in distributed systems: processes must coordinate to ensure exclusive access to shared resources without centralization. Raymond's algorithm provides an efficient, tree-based token-passing solution where only the node owning the token may enter the critical section. Requests are forwarded toward the token holder along tree edges, and the token is transferred to satisfy requests.) Tj
+0 -16 Td
+(Raymond's algorithm arranges processes as nodes in a logical tree. A single token circulates; the holder of the token may enter the critical section. When a node wants to enter the critical section and does not hold the token, it enqueues its request locally and forwards a request message toward the token owner along parent pointers. Each node maintains a local queue and a pointer to the node believed to hold the token.) Tj
+0 -16 Td
+(The simulator is implemented as a single-page web application using modern frontend libraries: React + Vite, React Flow, Tailwind CSS and Framer Motion. The algorithm logic is implemented in src/algorithm/raymondAlgorithm.js. The code maintains node state \(local queues, token possession, in-CS flag\), a message list for in-flight request messages, and a moving-token object for token transfer animation.) Tj
+0 -16 Td
+(Click Node 4. A request particle travels Node4 Т Node2 Т Node1; when the token moves it travels Node1 Т Node2 Т Node4 and Node4 enters the critical section.) Tj
+0 -16 Td
+(The interactive simulator provides an educational, visual environment for exploring Raymond's tree-based mutual exclusion algorithm. It bridges the gap between theoretical protocol descriptions and dynamic execution, helping learners understand message paths, queueing, and token movement.) Tj
+0 -16 Td
+(Build and run instructions:) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000000317 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2686
+%%EOF
